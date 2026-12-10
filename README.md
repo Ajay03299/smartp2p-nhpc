@@ -1,4 +1,4 @@
-# smartp2p: smarter switching between eager and rendezvous in MPI over InfiniBand
+# Smarter Switching Between Eager and Rendezvous in MPI over InfiniBand
 
 NHPC course project, Ajay Javali (BT2024079), IIIT Bangalore.
 
