@@ -1,0 +1,19 @@
+=== VERIFY ===
+RESULT: ALL PASS (20 groups, 0 bad bytes)   [second RESULT line not shown in head; stats lines present]
+=== STALE-CACHE DEMO === Part A: STALE (as designed)
+adaptive (all rules) round 1                  adaptive worst 1.14x | best fixed worst 1.3x
+    adaptive/oracle per workload: W1=1.001x W2=0.999x W3=0.972x W4=1.003x W5=1.016x W6=1.137x W7=1.006x
+adaptive (all rules) round 2                  adaptive worst 1.15x | best fixed worst 1.29x
+    adaptive/oracle per workload: W1=1.001x W2=0.999x W3=0.973x W4=1.009x W5=1.023x W6=1.149x W7=1.008x
+adaptive (all rules) round 3                  adaptive worst 1.15x | best fixed worst 1.29x
+    adaptive/oracle per workload: W1=1.000x W2=1.001x W3=0.974x W4=1.003x W5=1.018x W6=1.146x W7=1.007x
+ablation: no receiver-is-behind rule          adaptive worst 1.14x | best fixed worst 1.29x
+    adaptive/oracle per workload: W1=1.000x W2=1.000x W3=0.973x W4=1.009x W5=1.021x W6=1.143x W7=1.007x
+ablation: no register-on-second-use rule      adaptive worst 1.30x | best fixed worst 1.29x
+    adaptive/oracle per workload: W1=1.000x W2=1.004x W3=0.979x W4=1.300x W5=1.020x W6=1.149x W7=1.004x
+ablation: no burst rule                       adaptive worst 1.18x | best fixed worst 1.29x
+    adaptive/oracle per workload: W1=1.001x W2=1.003x W3=0.975x W4=1.010x W5=1.182x W6=0.867x W7=1.023x
+variant: burst rule only up to 256 KB         adaptive worst 1.15x | best fixed worst 1.29x
+    adaptive/oracle per workload: W1=1.000x W2=1.001x W3=0.973x W4=1.007x W5=1.018x W6=1.152x W7=1.025x
+variant: RDMA-Read rendezvous                 adaptive worst 1.17x | best fixed worst 1.34x
+    adaptive/oracle per workload: W1=1.001x W2=1.003x W3=0.973x W4=1.008x W5=1.021x W6=1.170x W7=1.007x

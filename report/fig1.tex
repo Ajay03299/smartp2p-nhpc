@@ -1,0 +1,79 @@
+% Fig. 1: the three protocol paths and the two switches (TikZ, included by main.tex)
+\tikzset{
+  lane/.style={font=\scriptsize\bfseries, inner sep=1.5pt},
+  life/.style={draw=black!45, line width=0.5pt},
+  ctl/.style={-{Stealth[length=3pt]}, line width=0.5pt},
+  dat/.style={-{Stealth[length=4pt]}, line width=1.5pt},
+  lbl/.style={font=\fontsize{5.8}{6.4}\selectfont, inner sep=0.6pt},
+  stepS/.style={font=\fontsize{5.8}{6.6}\selectfont, anchor=west, inner sep=0.6pt, align=left},
+  stepR/.style={font=\fontsize{5.8}{6.6}\selectfont, anchor=east, inner sep=0.6pt, align=right},
+  note/.style={font=\fontsize{5.8}{6.6}\selectfont\itshape, align=center, text width=#1},
+  box/.style={draw=black!60, rounded corners=1.5pt, font=\fontsize{5.8}{6.6}\selectfont, align=center,
+              inner sep=1.8pt, text width=#1},
+}
+\newcommand{\lanes}{%
+  \path[use as bounding box] (-0.12,0.16) rectangle (2.42,-3.1);
+  \node[lane] at (0,0) {Sender};
+  \node[lane] at (2.3,0) {Receiver};
+  \draw[life] (0,-0.16) -- (0,-2.7);
+  \draw[life] (2.3,-0.16) -- (2.3,-2.7);
+}
+\centering
+\begin{minipage}[t]{0.18\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \lanes
+  \node[stepS] at (0.04,-0.3) {copy into a 128 KB slot};
+  \draw[dat] (0,-0.72) -- node[lbl, sloped, above=1pt] {SEND: header + data} (2.3,-1.08);
+  \node[stepS] at (0.04,-1.24) {send returns at once};
+  \node[stepR] at (2.26,-1.62) {data waits in\\ a receive slot};
+  \node[stepR] at (2.26,-2.25) {recv(): copy out,\\ repost the slot};
+  \node[note=2.6cm] at (1.15,-2.95) {no handshake, but two copies};
+\end{tikzpicture}\\
+{\footnotesize (a) Eager}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.18\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \lanes
+  \node[stepS] at (0.04,-0.3) {register (cache)};
+  \draw[ctl] (0,-0.66) -- node[lbl, sloped, above=1pt] {RTS} (2.3,-0.9);
+  \node[stepR] at (2.26,-1.12) {recv(): register};
+  \draw[ctl] (2.3,-1.46) -- node[lbl, sloped, above=1pt] {CTS: address, key} (0,-1.7);
+  \draw[dat] (0,-1.98) -- node[lbl, sloped, above=1pt] {WRITE\_IMM: data} (2.3,-2.32);
+  \node[stepR] at (2.26,-2.52) {immediate completes};
+  \node[note=2.6cm] at (1.15,-2.95) {zero copy; the sender must re-enter the library};
+\end{tikzpicture}\\
+{\footnotesize (b) RDMA-Write rndv.\ [1]}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.18\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \lanes
+  \node[stepS] at (0.04,-0.3) {register (cache)};
+  \draw[ctl] (0,-0.66) -- node[lbl, sloped, above=1pt] {RTS: address, key} (2.3,-0.9);
+  \node[stepR] at (2.26,-1.12) {recv(): register};
+  \draw[dat] (0,-1.42) -- node[lbl, sloped, above=1pt] {READ: receiver pulls} (2.3,-1.78);
+  \node[stepS] at (0.04,-2.02) {sender is free\\ to compute};
+  \draw[ctl] (2.3,-2.3) -- node[lbl, sloped, above=1pt] {FIN} (0,-2.54);
+  \node[note=2.6cm] at (1.15,-2.95) {zero copy; no sender CPU during the transfer};
+\end{tikzpicture}\\
+{\footnotesize (c) RDMA-Read rndv.\ [2]}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.405\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm, node distance=0.14cm]
+  \node[font=\scriptsize\bfseries] at (0,0) {adaptive};
+  \node[font=\scriptsize\bfseries] at (3.55,0) {learn};
+  \node[box=3.3cm, fill=black!5] (m) at (0,-0.36) {message of $n$ bytes from buffer $b$};
+  \node[box=3.3cm, below=of m] (s) {$n \le 8$\,KB $\rightarrow$ eager};
+  \node[box=3.3cm, below=of s] (t) {start-up table: 9 sizes $\times$ $b$ registered or fresh};
+  \node[box=3.3cm, below=of t] (r) {rules: $b$ seen before $\rightarrow$ rendezvous; receiver behind $\rightarrow$ eager; burst $\rightarrow$ eager};
+  \node[box=3.3cm, fill=black!5, below=of r] (h) {protocol goes in the header};
+  \foreach \a/\b in {m/s, s/t, t/r, r/h} \draw[ctl] (\a) -- (\b);
+  \node[box=3.25cm, anchor=north] (l) at (3.55,-0.2) {%
+    18 situations: 9 size buckets $\times$ $b$ new or reused\\[1.5pt]
+    one score per protocol: library time from this send to the next, per byte\\[1.5pt]
+    try each twice; then use the lower score (moving average)\\[1.5pt]
+    re-check the other on visits 8, 16, 32, 64, then every 64th; it takes over if faster};
+  \draw[ctl] (m.east) -- (l.west |- m.east);
+  \draw[ctl] (l.south) |- (h.east);
+\end{tikzpicture}\\
+{\footnotesize (d) Choosing the protocol for each message}
+\end{minipage}

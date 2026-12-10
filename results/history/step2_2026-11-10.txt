@@ -1,0 +1,343 @@
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 R workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 R workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 R workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 R workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 R workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 R workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 E workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 E workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 E workq           
+[student4@master project]$ qstat 30422
+Job id            Name             User              Time Use S Queue
+----------------  ---------------- ----------------  -------- - -----
+30422.master      student4_202611  student3                 0 E workq           
+[student4@master project]$ qstat 30422
+qstat: Unknown Job Id 30422.master.local
+[student4@master project]$ qstat 30422
+qstat: Unknown Job Id 30422.master.local
+[student4@master project]$ cp $(ls -t ~/.pbs_route/output/student4_*.out | head -1) results_step2.txt
+[student4@master project]$ sh make_tables.sh results_step2.txt
+# one-way latency in microseconds (median of per-run medians), buffers=reuse
+      size   IntelMPI      eager  rndv-write  rndv-read   adaptive  rounds
+         1          -       1.64        4.65          -       1.64       3
+         2          -       1.64        4.65          -       1.64       3
+         4          -       1.64        4.64          -       1.64       3
+         8          -       1.65        4.65          -       1.64       3
+        16          -       1.65        4.65          -       1.65       3
+        32          -       1.65        4.65          -       1.65       3
+        64          -       1.68        4.66          -       1.67       3
+       128          -       1.72        5.33          -       1.73       3
+       256          -       1.84        5.32          -       1.84       3
+       512          -       2.00        5.42          -       2.00       3
+      1024          -       2.32        5.71          -       2.33       3
+      2048          -       3.00        6.20          -       2.98       3
+      3072          -       3.68        6.71          -       4.20       3
+      4096          -       5.26        7.26          -       5.12       3
+      6144          -       6.06        7.58          -       5.92       3
+      8192          -       7.24        8.32          -       7.12       3
+     12288          -       9.26        9.38          -       9.40       3
+     16384          -      11.00       10.41          -      10.42       3
+     24576          -      14.58       12.49          -      12.51       3
+     32768          -      18.23       14.57          -      14.61       3
+     49152          -      25.29       18.90          -      18.93       3
+     65536          -      32.39       23.14          -      23.17       3
+     98304          -      48.84       31.43          -      31.46       3
+    131072          -      63.67       39.68          -      39.72       3
+    196608          -      76.86       56.21          -      56.26       3
+    262144          -      99.75       72.71          -      72.77       3
+    393216          -     135.42      105.59          -     105.82       3
+    524288          -     169.94      138.63          -     138.86       3
+    786432          -     237.52      204.72          -     204.85       3
+   1048576          -     304.10      270.93          -     271.43       3
+   1572864          -     436.81      403.85          -     403.94       3
+   2097152          -     568.82      536.51          -     536.65       3
+   3145728          -     833.38      800.87          -     801.01       3
+   4194304          -    1097.46     1065.17          -    1065.26       3
+
+# one-way latency in microseconds (median of per-run medians), buffers=fresh
+      size   IntelMPI      eager  rndv-write  rndv-read   adaptive  rounds
+         1          -       1.68       16.58      15.34       1.99       3
+         2          -       1.68       15.81      14.70       1.91       3
+         4          -       1.68       15.24      13.96       1.93       3
+         8          -       1.68       15.21      13.95       2.01       3
+        16          -       1.68       15.24      13.98       2.01       3
+        32          -       1.68       15.26      13.98       2.01       3
+        64          -       1.71       15.20      14.01       2.04       3
+       128          -       1.76       15.23      14.00       2.10       3
+       256          -       1.87       15.29      21.09       2.18       3
+       512          -       2.04       15.43      19.99       2.37       3
+      1024          -       2.39       15.71      19.27       2.75       3
+      2048          -       3.06       16.21      19.22       3.47       3
+      3072          -       3.75       16.80      19.13       4.20       3
+      4096          -       4.49       17.35      18.94       4.99       3
+      6144          -       5.50       18.25      19.16       6.17       3
+      8192          -       6.73       19.12      19.87       7.50       3
+     12288          -       8.90       20.60      21.16      10.31       3
+     16384          -      10.94       22.14      22.55      12.41       3
+     24576          -      14.88       25.54      26.13      16.66       3
+     32768          -      18.85       27.47      28.24      20.70       3
+     49152          -      29.52       34.70      33.02      27.76       3
+     65536          -      36.54       37.86      36.91      35.12       3
+     98304          -      54.31       47.92      46.94      48.36       3
+    131072          -      66.51       57.48      55.85      56.98       3
+    196608          -      78.52       77.32      74.02      75.47       3
+    262144          -     102.41       95.27      91.67      93.15       3
+    393216          -     137.37      132.34     128.19     137.05       3
+    524288          -     171.34      169.08     164.26     170.71       3
+    786432          -     238.67      242.59     237.77     239.19       3
+   1048576          -     305.10      311.42     310.15     305.31       3
+   1572864          -     437.69      456.49     455.23     438.09       3
+   2097152          -     569.75      600.39     599.49     570.24       3
+   3145728          -     834.29      889.57     888.64     833.47       3
+   4194304          -    1098.56     1176.23    1175.59    1098.36       3
+
+# what the adaptive policy measured at startup (one line per distinct result)
+#   letters are sizes 16K 32K 64K 128K 256K 512K 1M 2M 4M; E = eager wins, R = rendezvous wins
+      7 #   registered buffers: RRRRRRRRR    fresh buffers: EEERREEEE
+      4 #   registered buffers: RRRRRRRRR    fresh buffers: EEERRREEE
+      1 #   registered buffers: RRRRRRRRR    fresh buffers: EEERRRREE
+
+# registration cost seen by the library (rank 0, fresh-buffer runs register every message; averaged over all sizes):
+      1 #   avg ibv_reg_mr 15.80 us, avg ibv_dereg_mr 12.70 us
+      1 #   avg ibv_reg_mr 16.14 us, avg ibv_dereg_mr 12.68 us
+      1 #   avg ibv_reg_mr 16.19 us, avg ibv_dereg_mr 12.92 us
+      1 #   avg ibv_reg_mr 16.62 us, avg ibv_dereg_mr 13.98 us
+      1 #   avg ibv_reg_mr 16.65 us, avg ibv_dereg_mr 14.01 us
+      1 #   avg ibv_reg_mr 16.77 us, avg ibv_dereg_mr 14.50 us
+[student4@master project]$ grep -A40 "=== OVERLAP round 1\|=== WORKLOAD" results_step2.txt
+=== OVERLAP round 1 ===
+# smartp2p: proto=write rndv=write static_thresh=16384 cache=1 reuse_rule=1 late_rule=1 cached=262144 fresh=never device=mlx5_0 mtu=4096 rd_atom=16
+# sender-side overlap, median of 40 runs, times in microseconds
+# variant          size     T_pure    compute    T_total  overlap%
+  eager           65536       34.6       34.6       40.2     83.9%
+  write           65536       24.4       24.4       46.8      8.4%
+  write+poll      65536       24.4       24.4       26.9     89.6%
+  read            65536       23.7       23.7       24.4     97.1%
+  eager          262144      102.0      102.0      124.8     77.6%
+  write          262144       74.0       74.0      146.2      2.5%
+  write+poll     262144       74.0       74.0       76.6     96.5%
+  read           262144       73.3       73.3       74.0     99.0%
+  eager         1048576      302.0      302.0      403.8     66.3%
+  write         1048576      272.3      272.3      542.8      0.6%
+  write+poll    1048576      272.2      272.2      274.8     99.1%
+  read          1048576      271.5      271.5      272.3     99.7%
+  eager         4194304     1107.1     1107.1     1688.3     47.5%
+  write         4194304     1067.5     1067.5     2132.5      0.2%
+  write+poll    4194304     1067.5     1067.5     1069.6     99.8%
+  read          4194304     1066.7     1066.7     1067.8     99.9%
+
+=== OVERLAP round 2 ===
+# smartp2p: proto=write rndv=write static_thresh=16384 cache=1 reuse_rule=1 late_rule=1 cached=262144 fresh=never device=mlx5_0 mtu=4096 rd_atom=16
+# sender-side overlap, median of 40 runs, times in microseconds
+# variant          size     T_pure    compute    T_total  overlap%
+  eager           65536       35.0       35.0       40.6     84.1%
+  write           65536       24.5       24.5       47.0      8.2%
+  write+poll      65536       24.4       24.4       26.8     90.3%
+  read            65536       23.8       23.8       24.5     97.1%
+  eager          262144      101.7      101.7      123.3     78.8%
+  write          262144       74.0       74.0      146.4      2.3%
+  write+poll     262144       74.0       74.0       76.6     96.5%
+  read           262144       73.3       73.3       74.0     99.0%
+  eager         1048576      302.1      302.1      403.8     66.3%
+  write         1048576      272.3      272.3      542.9      0.6%
+  write+poll    1048576      272.2      272.2      274.8     99.1%
+  read          1048576      272.8      272.8      274.6     99.3%
+  eager         4194304     1103.5     1103.5     1668.9     48.8%
+  write         4194304     1067.4     1067.4     2132.4      0.2%
+  write+poll    4194304     1067.4     1067.4     1069.6     99.8%
+  read          4194304     1066.7     1066.7     1067.8     99.9%
+--
+=== WORKLOAD adaptive (full) round 1 ===
+# calibration (one-way us, best of runs)
+#         size      eager  rndv_cached   rndv_fresh
+#        16384      10.60        10.01        21.66
+#        32768      17.00        14.13        26.17
+#        65536      29.78        22.66        34.82
+#       131072      60.44        39.20        52.36
+#       262144      95.13        72.23        88.95
+#       524288     165.75       138.32       162.75
+#      1048576     299.89       270.48       306.35
+#      2097152     564.62       535.68       595.36
+#      4194304    1175.16      1065.73      1198.31
+# smartp2p: proto=adaptive rndv=write static_thresh=16384 cache=1 reuse_rule=1 late_rule=1 cached=RRRRRRRRR fresh=EEERREEEE device=mlx5_0 mtu=4096 rd_atom=16
+# stats[adaptive, last repetition] rank=0 eager=241 write=1229 read=0 hit=1779 miss=33 evict=0 reuse_promote=17 late_switch=24 credit_switch=0 reg_n=33 reg_avg_us=43.31 dereg_n=28 dereg_avg_us=197.95
+# median of 5 repetitions, milliseconds (W6: time the sender spent blocked)
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive    oracle  adaptive/or
+W1 reuse-512K     34.066    27.863    27.821    27.800    27.804    27.809    34.066    27.875    st-16K       1.003x
+W2 fresh-512K     36.609    35.960    35.770    35.841    35.891    35.747    36.628    36.695   st-256K       1.027x
+W3 mixed         119.311   122.399   121.716   120.176   119.025   124.015   123.757   115.289    st-64K       0.969x
+W4 reuse-64K      19.468    13.781    13.794    13.784    13.786    19.466    19.434    13.794      rndv       1.001x
+W5 stream         21.695    25.899    25.796    25.772    25.774    21.696    21.696    25.783     eager       1.188x
+W6 slow-recv*      1.451     4.181     4.183     4.178     4.187     1.463     1.456     1.137     eager       0.784x
+# oracle = best fixed policy for that workload, chosen after the fact
+# normalized (each policy / oracle):
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive
+W1 reuse-512K      1.23x     1.00x     1.00x     1.00x     1.00x     1.00x     1.23x     1.00x
+W2 fresh-512K      1.02x     1.01x     1.00x     1.00x     1.00x     1.00x     1.02x     1.03x
+W3 mixed           1.00x     1.03x     1.02x     1.01x     1.00x     1.04x     1.04x     0.97x
+W4 reuse-64K       1.41x     1.00x     1.00x     1.00x     1.00x     1.41x     1.41x     1.00x
+W5 stream          1.00x     1.19x     1.19x     1.19x     1.19x     1.00x     1.00x     1.19x
+W6 slow-recv*      1.00x     2.88x     2.88x     2.88x     2.89x     1.01x     1.00x     0.78x
+WORST CASE         1.41x     2.88x     2.88x     2.88x     2.89x     1.41x     1.41x     1.19x
+
+=== WORKLOAD adaptive (full) round 2 ===
+# calibration (one-way us, best of runs)
+#         size      eager  rndv_cached   rndv_fresh
+#        16384      10.62        10.06        21.53
+#        32768      17.08        14.17        26.06
+#        65536      30.08        22.71        35.20
+#       131072      60.42        39.23        53.53
+#       262144      95.67        72.29        89.88
+#       524288     165.78       138.30       162.42
+#      1048576     299.98       270.50       307.17
+#      2097152     564.59       536.06       596.98
+#      4194304    1093.32      1064.73      1176.77
+# smartp2p: proto=adaptive rndv=write static_thresh=16384 cache=1 reuse_rule=1 late_rule=1 cached=RRRRRRRRR fresh=EEERRREEE device=mlx5_0 mtu=4096 rd_atom=16
+# stats[adaptive, last repetition] rank=0 eager=136 write=1334 read=0 hit=1885 miss=137 evict=37 reuse_promote=11 late_switch=24 credit_switch=0 reg_n=137 reg_avg_us=32.87 dereg_n=133 dereg_avg_us=53.50
+# median of 5 repetitions, milliseconds (W6: time the sender spent blocked)
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive    oracle  adaptive/or
+W1 reuse-512K     34.057    27.860    27.813    27.795    27.794    27.794    34.161    27.805    st-64K       1.000x
+W2 fresh-512K     36.640    35.938    35.715    35.895    35.862    35.719    36.606    35.799     st-8K       1.002x
+W3 mixed         119.289   122.844   121.836   120.555   120.323   123.691   123.456   115.222     eager       0.966x
+W4 reuse-64K      19.486    13.786    13.794    13.780    13.778    19.498    19.447    13.785    st-64K       1.001x
+W5 stream         21.728    25.888    25.788    25.780    25.774    21.739    21.730    25.789     eager       1.187x
+W6 slow-recv*      1.470     4.179     4.180     4.183     4.180     1.478     1.475     1.134     eager       0.772x
+# oracle = best fixed policy for that workload, chosen after the fact
+# normalized (each policy / oracle):
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive
+W1 reuse-512K      1.23x     1.00x     1.00x     1.00x     1.00x     1.00x     1.23x     1.00x
+W2 fresh-512K      1.03x     1.01x     1.00x     1.01x     1.00x     1.00x     1.02x     1.00x
+W3 mixed           1.00x     1.03x     1.02x     1.01x     1.01x     1.04x     1.03x     0.97x
+W4 reuse-64K       1.41x     1.00x     1.00x     1.00x     1.00x     1.42x     1.41x     1.00x
+W5 stream          1.00x     1.19x     1.19x     1.19x     1.19x     1.00x     1.00x     1.19x
+W6 slow-recv*      1.00x     2.84x     2.84x     2.84x     2.84x     1.01x     1.00x     0.77x
+WORST CASE         1.41x     2.84x     2.84x     2.84x     2.84x     1.42x     1.41x     1.19x
+
+=== WORKLOAD adaptive (full) round 3 ===
+# calibration (one-way us, best of runs)
+#         size      eager  rndv_cached   rndv_fresh
+#        16384      10.68        10.05        21.81
+#        32768      17.28        14.20        26.27
+#        65536      30.11        22.67        35.36
+#       131072      60.94        39.27        53.76
+#       262144      96.39        72.27        89.82
+#       524288     165.79       138.30       162.96
+#      1048576     300.19       270.54       306.96
+#      2097152     564.64       535.50       595.82
+#      4194304    1093.27      1064.72      1177.94
+# smartp2p: proto=adaptive rndv=write static_thresh=16384 cache=1 reuse_rule=1 late_rule=1 cached=RRRRRRRRR fresh=EEERREEEE device=mlx5_0 mtu=4096 rd_atom=16
+# stats[adaptive, last repetition] rank=0 eager=241 write=1229 read=0 hit=1779 miss=33 evict=0 reuse_promote=17 late_switch=24 credit_switch=0 reg_n=33 reg_avg_us=42.62 dereg_n=28 dereg_avg_us=185.14
+# median of 5 repetitions, milliseconds (W6: time the sender spent blocked)
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive    oracle  adaptive/or
+W1 reuse-512K     34.050    27.867    27.822    27.797    27.790    27.787    34.081    27.878   st-256K       1.003x
+W2 fresh-512K     36.629    35.963    35.716    35.892    35.903    35.736    36.618    36.709     st-8K       1.028x
+W3 mixed         119.289   123.464   121.636   120.372   120.332   123.556   123.597   115.365     eager       0.967x
+W4 reuse-64K      19.398    13.796    13.787    13.773    13.785    19.377    19.341    13.790    st-16K       1.001x
+W5 stream         21.698    25.886    25.777    25.770    25.767    21.702    21.700    25.780     eager       1.188x
+W6 slow-recv*      1.442     4.186     4.179     4.176     4.180     1.455     1.456     1.138     eager       0.789x
+# oracle = best fixed policy for that workload, chosen after the fact
+# normalized (each policy / oracle):
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive
+W1 reuse-512K      1.23x     1.00x     1.00x     1.00x     1.00x     1.00x     1.23x     1.00x
+W2 fresh-512K      1.03x     1.01x     1.00x     1.00x     1.01x     1.00x     1.03x     1.03x
+W3 mixed           1.00x     1.04x     1.02x     1.01x     1.01x     1.04x     1.04x     0.97x
+W4 reuse-64K       1.41x     1.00x     1.00x     1.00x     1.00x     1.41x     1.40x     1.00x
+W5 stream          1.00x     1.19x     1.19x     1.19x     1.19x     1.00x     1.00x     1.19x
+W6 slow-recv*      1.00x     2.90x     2.90x     2.90x     2.90x     1.01x     1.01x     0.79x
+WORST CASE         1.41x     2.90x     2.90x     2.90x     2.90x     1.41x     1.40x     1.19x
+
+=== WORKLOAD ablation: without the receiver-is-behind rule ===
+# smartp2p: proto=adaptive rndv=write static_thresh=16384 cache=1 reuse_rule=1 late_rule=0 cached=RRRRRRRRR fresh=EEERRRREE device=mlx5_0 mtu=4096 rd_atom=16
+# stats[adaptive, last repetition] rank=0 eager=100 write=1370 read=0 hit=1925 miss=145 evict=37 reuse_promote=7 late_switch=0 credit_switch=0 reg_n=145 reg_avg_us=33.99 dereg_n=142 dereg_avg_us=56.08
+# median of 5 repetitions, milliseconds (W6: time the sender spent blocked)
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive    oracle  adaptive/or
+W1 reuse-512K     34.052    27.873    27.800    27.796    27.797    27.799    34.470    27.807    st-16K       1.000x
+W2 fresh-512K     36.637    35.941    35.739    35.869    35.897    35.752    36.596    35.780     st-8K       1.001x
+W3 mixed         119.253   122.359   121.514   120.192   119.833   123.551   123.696   115.066     eager       0.965x
+W4 reuse-64K      19.469    13.792    13.781    13.787    13.789    19.522    19.388    13.797     st-8K       1.001x
+W5 stream         21.713    25.898    25.790    25.769    25.772    21.703    21.700    25.789     st-1M       1.188x
+W6 slow-recv*      1.459     4.179     4.179     4.182     4.186     1.453     1.460     4.185   st-256K       2.880x
+# oracle = best fixed policy for that workload, chosen after the fact
+# normalized (each policy / oracle):
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive
+W1 reuse-512K      1.23x     1.00x     1.00x     1.00x     1.00x     1.00x     1.24x     1.00x
+W2 fresh-512K      1.03x     1.01x     1.00x     1.00x     1.00x     1.00x     1.02x     1.00x
+W3 mixed           1.00x     1.03x     1.02x     1.01x     1.00x     1.04x     1.04x     0.96x
+W4 reuse-64K       1.41x     1.00x     1.00x     1.00x     1.00x     1.42x     1.41x     1.00x
+W5 stream          1.00x     1.19x     1.19x     1.19x     1.19x     1.00x     1.00x     1.19x
+W6 slow-recv*      1.00x     2.88x     2.88x     2.88x     2.88x     1.00x     1.00x     2.88x
+WORST CASE         1.41x     2.88x     2.88x     2.88x     2.88x     1.42x     1.41x     2.88x
+
+=== WORKLOAD ablation: without the register-on-second-use rule ===
+# smartp2p: proto=adaptive rndv=write static_thresh=16384 cache=1 reuse_rule=0 late_rule=1 cached=RRRRRRRRR fresh=EEERRREEE device=mlx5_0 mtu=4096 rd_atom=16
+# stats[adaptive, last repetition] rank=0 eager=177 write=1293 read=0 hit=1812 miss=128 evict=37 reuse_promote=0 late_switch=24 credit_switch=0 reg_n=128 reg_avg_us=30.39 dereg_n=133 dereg_avg_us=57.09
+# median of 5 repetitions, milliseconds (W6: time the sender spent blocked)
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive    oracle  adaptive/or
+W1 reuse-512K     33.841    27.867    27.823    27.798    27.804    27.810    33.844    27.806    st-16K       1.000x
+W2 fresh-512K     36.528    35.864    35.657    35.846    35.864    35.649    36.551    35.739   st-256K       1.003x
+W3 mixed         118.928   123.148   121.584   120.000   118.992   122.973   123.480   115.989     eager       0.975x
+W4 reuse-64K      19.128    13.803    13.816    13.798    13.797    19.082    19.108    13.802    st-64K       1.000x
+W5 stream         21.706    25.911    25.801    25.790    25.787    21.699    21.701    25.804   st-256K       1.189x
+W6 slow-recv*      1.458     4.186     4.179     4.179     4.179     1.456     1.450     1.137     st-1M       0.784x
+# oracle = best fixed policy for that workload, chosen after the fact
+# normalized (each policy / oracle):
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive
+W1 reuse-512K      1.22x     1.00x     1.00x     1.00x     1.00x     1.00x     1.22x     1.00x
+W2 fresh-512K      1.02x     1.01x     1.00x     1.01x     1.01x     1.00x     1.03x     1.00x
+W3 mixed           1.00x     1.04x     1.02x     1.01x     1.00x     1.03x     1.04x     0.98x
+W4 reuse-64K       1.39x     1.00x     1.00x     1.00x     1.00x     1.38x     1.38x     1.00x
+W5 stream          1.00x     1.19x     1.19x     1.19x     1.19x     1.00x     1.00x     1.19x
+W6 slow-recv*      1.01x     2.89x     2.88x     2.88x     2.88x     1.00x     1.00x     0.78x
+WORST CASE         1.39x     2.89x     2.88x     2.88x     2.88x     1.38x     1.38x     1.19x
+
+=== WORKLOAD with RDMA-Read rendezvous ===
+# smartp2p: proto=adaptive rndv=read static_thresh=16384 cache=1 reuse_rule=1 late_rule=1 cached=RRRRRRRRR fresh=EEERREEEE device=mlx5_0 mtu=4096 rd_atom=16
+# stats[adaptive, last repetition] rank=0 eager=326 write=0 read=1144 hit=1536 miss=33 evict=0 reuse_promote=17 late_switch=109 credit_switch=0 reg_n=33 reg_avg_us=38.09 dereg_n=28 dereg_avg_us=215.86
+# median of 5 repetitions, milliseconds (W6: time the sender spent blocked)
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive    oracle  adaptive/or
+W1 reuse-512K     33.741    27.700    27.648    27.641    27.642    27.641    33.764    30.121   st-256K       1.090x
+W2 fresh-512K     36.448    35.864    35.663    35.757    35.800    35.633    36.438    36.546   st-256K       1.026x
+W3 mixed         118.683   122.128   121.323   119.901   118.760   121.000   123.265   115.411     eager       0.972x
+W4 reuse-64K      18.977    13.331    13.336    13.331    13.332    18.974    18.955    16.372    st-16K       1.228x
+W5 stream         21.701    25.787    25.691    25.687    25.686    21.699    21.696    25.710     st-1M       1.185x
+W6 slow-recv*      1.465     4.170     4.166     4.165     4.163     1.470     1.457     1.128     st-1M       0.774x
+# oracle = best fixed policy for that workload, chosen after the fact
+# normalized (each policy / oracle):
+workload           eager      rndv     st-8K    st-16K    st-64K   st-256K     st-1M  adaptive
+W1 reuse-512K      1.22x     1.00x     1.00x     1.00x     1.00x     1.00x     1.22x     1.09x
+W2 fresh-512K      1.02x     1.01x     1.00x     1.00x     1.00x     1.00x     1.02x     1.03x
+W3 mixed           1.00x     1.03x     1.02x     1.01x     1.00x     1.02x     1.04x     0.97x
+W4 reuse-64K       1.42x     1.00x     1.00x     1.00x     1.00x     1.42x     1.42x     1.23x
+W5 stream          1.00x     1.19x     1.18x     1.18x     1.18x     1.00x     1.00x     1.19x
+W6 slow-recv*      1.01x     2.86x     2.86x     2.86x     2.86x     1.01x     1.00x     0.77x
+WORST CASE         1.42x     2.86x     2.86x     2.86x     2.86x     1.42x     1.42x     1.23x
+
+=== DONE ===
+[student4@master project]$ 

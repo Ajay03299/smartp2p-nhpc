@@ -1,0 +1,14 @@
+# compiled programs
+sp_verify
+sp_bench
+sp_stale
+sp_overlap
+sp_workload
+learn_sim
+*_mock
+*.o
+# local scratch
+analysis_out/
+out/
+__pycache__/
+.DS_Store

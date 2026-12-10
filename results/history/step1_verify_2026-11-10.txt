@@ -1,0 +1,118 @@
+[student4@master project]$ qsub hwcheck_job.sh
+30419.master.local
+output: /home/student4/.pbs_route/output/student4_20261110_152505_635735033.out
+errors: /home/student4/.pbs_route/output/student4_20261110_152505_635735033.err
+[student4@master project]$ cat $(ls -t ~/.pbs_route/output/student4_*.out | head -1)
+compute00.local
+compute01.local
+== compute00.local ==
+	fw_ver:				10.10.5020
+	max_mr_size:			0xffffffffffffffff
+	max_qp_wr:			16384
+	max_cqe:			4194303
+	max_qp_rd_atom:			16
+	max_qp_init_rd_atom:		16
+			state:			PORT_ACTIVE (4)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+			phys_state:		LINK_UP (5)
+memlock=unlimited
+cores=1
+model name	: Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz
+hca_numa=0
+MLNX_OFED_LINUX-4.3-1.0.1.0:
+== compute01.local ==
+	fw_ver:				10.10.5020
+	max_mr_size:			0xffffffffffffffff
+	max_qp_wr:			16384
+	max_cqe:			4194303
+	max_qp_rd_atom:			16
+	max_qp_init_rd_atom:		16
+			state:			PORT_ACTIVE (4)
+			active_mtu:		4096 (5)
+			link_layer:		InfiniBand
+			phys_state:		LINK_UP (5)
+memlock=unlimited
+cores=1
+model name	: Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz
+hca_numa=0
+MLNX_OFED_LINUX-4.3-1.0.1.0:
+[student4@master project]$ cd ~/BT2024079 && tar xzf project_step1.tar.gz && cd project && ls
+bench_job.sh  hwcheck_job.sh  smartp2p.h  sp_stale.c   test
+build.sh      make_tables.sh  sp_bench.c  sp_verify.c  verify_job.sh
+[student4@master project]$ module load intel-2018
+[student4@master project]$ sh build.sh
+build OK: sp_verify sp_bench sp_stale
+[student4@master project]$ qsub verify_job.sh
+30420.master.local
+output: /home/student4/.pbs_route/output/student4_20261110_155407_023567871.out
+errors: /home/student4/.pbs_route/output/student4_20261110_155407_023567871.err
+[student4@master project]$ cat $(ls -t ~/.pbs_route/output/student4_*.out | head -1)
+allocated nodes:
+compute00.local
+compute01.local
+
+=== VERIFY (static/adaptive use RDMA-Write rendezvous) ===
+# smartp2p: proto=adaptive rndv=write static_thresh=16384 cache=1 reuse_rule=1 t_hit=16384 t_miss=never device=mlx5_0 mtu=4096 rd_atom=16
+eager     cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+eager     cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+eager     cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+eager     cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+write     cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+write     cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+write     cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+write     cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+read      cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+read      cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+read      cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+read      cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+static    cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+static    cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+static    cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+static    cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+adaptive  cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+adaptive  cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+adaptive  cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+adaptive  cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+# stats[verify] rank=0 eager=646 write=422 read=252 hit=284 miss=416 evict=0 reuse_promote=10 credit_switch=0 reg_n=1064 reg_avg_us=23.64 dereg_n=1064 dereg_avg_us=12.79
+RESULT: ALL PASS (20 groups, 0 bad bytes)
+# stats[verify] rank=1 eager=646 write=422 read=252 hit=284 miss=416 evict=0 reuse_promote=10 credit_switch=0 reg_n=1064 reg_avg_us=26.89 dereg_n=1064 dereg_avg_us=13.43
+
+=== VERIFY (static/adaptive use RDMA-Read rendezvous) ===
+# smartp2p: proto=adaptive rndv=read static_thresh=16384 cache=1 reuse_rule=1 t_hit=16384 t_miss=never device=mlx5_0 mtu=4096 rd_atom=16
+eager     cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+eager     cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+eager     cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+eager     cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+write     cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+write     cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+write     cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+write     cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+read      cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+read      cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+read      cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+read      cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+static    cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+static    cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+static    cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+static    cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+adaptive  cache=1 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+adaptive  cache=1 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+adaptive  cache=0 buffers=reused 22 sizes x 3 rounds x 2 directions : PASS
+adaptive  cache=0 buffers=fresh  22 sizes x 3 rounds x 2 directions : PASS
+# stats[verify] rank=0 eager=646 write=252 read=422 hit=284 miss=416 evict=0 reuse_promote=10 credit_switch=0 reg_n=1064 reg_avg_us=23.30 dereg_n=1064 dereg_avg_us=12.91
+RESULT: ALL PASS (20 groups, 0 bad bytes)
+# stats[verify] rank=1 eager=646 write=252 read=422 hit=284 miss=416 evict=0 reuse_promote=10 credit_switch=0 reg_n=1064 reg_avg_us=26.92 dereg_n=1064 dereg_avg_us=13.34
+
+=== STALE-CACHE DEMO ===
+# smartp2p: proto=write rndv=write static_thresh=16384 cache=1 reuse_rule=1 t_hit=262144 t_miss=never device=mlx5_0 mtu=4096 rd_atom=16
+Part A: registration cache WITHOUT invalidation
+  second message: 0 bytes 0xBB (new, correct), 1048576 bytes 0xAA (old, stale), 0 other
+  verdict: STALE - receiver got the OLD data (silent corruption)
+
+Part B: registration cache WITH invalidation (sp_cache_invalidate before munmap)
+  second message: 1048576 bytes 0xBB (new, correct), 0 bytes 0xAA (old, stale), 0 other
+  verdict: CORRECT - receiver got the new data
+
+# stats[stale-demo] rank=0 eager=0 write=4 read=0 hit=1 miss=3 evict=0 reuse_promote=0 credit_switch=0 reg_n=3 reg_avg_us=91.00 dereg_n=3 dereg_avg_us=90.82
+[student4@master project]$ 

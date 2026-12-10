@@ -1,0 +1,108 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{stfloats}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\us}{\,\textmu s}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\title{Smarter Switching Between Eager and Rendezvous\\ in MPI over InfiniBand}
+
+\author{\IEEEauthorblockN{Ajay Javali\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{International Institute of Information Technology Bangalore, India\\
+Ajay.Javali@iiitb.ac.in\\
+Roll number: BT2024079}}
+
+\maketitle
+
+\begingroup\renewcommand\thefootnote{}\footnotetext{\IEEEauthorrefmark{1}Student Author, B.Tech.}\endgroup
+
+\begin{abstract}
+MPI libraries send small messages eagerly through pre-registered buffers and large ones by rendezvous, a handshake followed by zero-copy RDMA, and switch at one fixed size. We rebuilt the RDMA-based MPI design of Liu et al., and the RDMA-Read rendezvous of Sur et al., on raw InfiniBand verbs and asked whether one size can be the right switch. Because registering a buffer costs 11.7\us{} plus 25.4\us/MB, the faster protocol depends on whether the buffer is registered: rendezvous wins from about 13\,KB for reused buffers but only between 87 and 569\,KB for fresh ones. A per-message switch with a start-up table and three rules stays within 1.15$\times$ of the best fixed policy on eight workloads, against 1.30$\times$ for the best threshold and 2.19$\times$ for Intel MPI 2018; a learning switch is within 3.5\% on seven.
+\end{abstract}
+
+\begin{figure*}[t]
+\input{fig1.tex}
+\caption{Per-message timing, time flowing down; thick arrows carry the payload. (a)--(c) the three protocols; (d) how the two switches choose among them.}
+\label{fig:design}
+\end{figure*}
+
+\begin{figure*}[b]
+\centering
+\includegraphics[width=\textwidth]{fig2_results.pdf}
+\caption{Results. (a) Rendezvous over eager time, measured and modelled. (b) Share of the transfer the sender hides behind computation. (c) Time per workload over the best fixed policy. (d) Each adaptive rule switched off on the workload it targets.}
+\label{fig:results}
+\end{figure*}
+
+\section{Introduction}
+An MPI send takes one of two routes [1]. \emph{Eager} copies the message into a pre-registered buffer and sends it at once. \emph{Rendezvous} first asks the receiver where to put it (request- and clear-to-send, RTS and CTS), then the network card moves it directly between user buffers, which must be \emph{registered}: pinned and known to the card. Registering is expensive, so a pin-down cache [3] keeps registrations for reuse. Liu et al.\ [1] switch at a fixed 2\,KB.
+
+\textbf{Limitation of the state of the art.} A size threshold ignores what a sender can observe: whether the buffer is already registered, whether the receiver is late, and whether messages come in a burst.
+
+\textbf{Approach and questions.} We implement the three protocols and a registration cache on raw verbs as one C header, \emph{smartp2p}, and ask: (Q1) is it correct, even when the cache goes stale; (Q2) what besides size decides the faster protocol; (Q3) can a per-message switch, hand-written or learned, beat every fixed threshold? It supports two ranks and no tags. Code and data: \url{https://github.com/Ajay03299/smartp2p-nhpc}.
+
+\section{Design}
+One reliable-connected queue pair joins the ranks; MPI only bootstraps it. The sender writes its choice into the message header, so the ranks never disagree (Fig.~1).
+
+\textbf{(a) Eager} copies into 128\,KB slots registered once (16 send, 32 receive), with credits against overrun. Liu et al.\ RDMA-write into buffers the receiver polls; we use SEND/RECV, with the same copy-versus-handshake trade-off.
+
+\textbf{(b) RDMA-Write rendezvous} [1]: the receiver returns its buffer's address and key in the CTS, and the sender's \code{RDMA\_WRITE\_WITH\_IMM} completes the receive. \textbf{(c) RDMA-Read rendezvous} [2]: the RTS carries the sender's address and key, and the receiver reads the data and returns FIN.
+
+\textbf{(d) Registration cache.} 64 entries, LRU eviction, at most 1\,GB pinned. Memory mapped again at a cached address would still hit the old registration, which points at the old physical pages, so \code{sp\_free} invalidates first.
+
+\textbf{(e) Adaptive switch.} At start-up both ranks time eager and rendezvous at nine sizes (16\,KB--4\,MB) with registered and fresh buffers; the table came out RRRRRRRRR and EEERRREEE, a window no threshold can express. Three rules override it. \emph{Second use}: a buffer sent before goes by rendezvous, so later sends hit the cache. \emph{Receiver behind}: if messages usually wait for the receiver, stay eager rather than wait for its CTS. \emph{Burst}: a second send before any receive, up to 1\,MB, goes eager, because eager pipelines.
+
+\textbf{(f) Learning switch.} With no table and no rules, each of 18 situations (9 size buckets, buffer new or reused) scores both protocols by the library time from a send to the next, per byte, so a protocol pays for the waiting it causes. Each is tried twice; then the lower score wins and is updated as a moving average, and the other is re-checked on visits 8, 16, 32, 64 and every 64th after: a two-armed bandit [5].
+
+\begin{table}[t]
+\caption{One-way latency on the compute nodes ($\mu$s, median); Intel MPI and eager with reused buffers}
+\label{tab:lat}
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Size & Intel & Eager & Write & Write & Read & Adaptive \\
+ & MPI & & reused & fresh & reused & fresh \\
+\midrule
+1 B    & 1.6  & 1.9  & 5.0  & 17.6 & 4.1  & 1.8 \\
+16 KB  & 7.4  & 10.7 & 10.0 & 20.9 & 9.3  & 11.1 \\
+64 KB  & 20.4 & 29.6 & 22.7 & 35.5 & 22.0 & 31.9 \\
+256 KB & 71.8 & 93.6 & 72.3 & 89.9 & 71.6 & 90.4 \\
+1 MB   & 373  & 298  & 271  & 310  & 270  & 299 \\
+4 MB   & 1397 & 1091 & 1065 & 1177 & 1064 & 1093 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evaluation}
+\textbf{Testbed and method.} Two nodes (Xeon E5-2630 v4, Mellanox \code{mlx5} InfiniBand, 4096-byte MTU, 3.96\,GB/s measured), Intel MPI 2018 as baseline, all numbers from one five-minute job. On the shared cluster, policies run interleaved in rotating rounds and we report medians. Workloads start cold; each one's \emph{oracle} is its best fixed policy (eager, rendezvous, or a threshold of 8\,KB--1\,MB), chosen afterwards.
+
+\textbf{Q1: Correctness.} All protocols, cache on and off, fresh and reused buffers, 0\,B--4\,MB both ways: 48 groups, no bad bytes. We sent 1\,MB of 0xAA, mapped new memory holding 0xBB at the same address and sent again: without invalidation the receiver silently got 0xAA, with it 0xBB. A unit test shows the learner noticing a new winner within 2--12 messages.
+
+\textbf{Q2: What decides the protocol (Table~I, Fig.~2a,b).} The model $T(n)=\alpha+n/\beta$ [4], fitted on $2^k$ sizes, predicts the unseen $3\cdot2^k$ sizes within 0.3--2.8\% on average. Fresh minus registered rendezvous puts registration at 11.7\us{} plus 25.4\us/MB, more than eager's copy costs at large sizes. So rendezvous wins from 13\,KB with reused buffers (model: 16\,KB) but only from 87 to 569\,KB with fresh ones (model: 103--518\,KB). With registered buffers rendezvous takes 27\% less time than Intel MPI at 1\,MB; Intel MPI is as fast or faster up to 256\,KB. As in [2], RDMA Read lets the sender hide 94.6--99.9\% of the transfer behind computation, RDMA Write only 0.2--7.8\% unless it polls.
+
+\textbf{Q3: Per-message switching (Fig.~2c,d).} W1/W2 ping-pong 512\,KB (reused/fresh buffers), W3 mixes sizes, W4 ping-pongs 64\,KB, W5/W7 send bursts, W6 has a slow receiver and W8 a busy server. Adaptive's worst case is 1.15$\times$ (W6), against 1.30$\times$ for the best threshold (always eager) and 2.19$\times$ for Intel MPI, and on W3 it beats every fixed policy (0.98$\times$). Each rule matters: without it W4 rises to 1.30$\times$, W5 to 1.18$\times$ and W8 to 1.15$\times$. The learner is within 1.5--3.5\% on seven workloads with no tuning, but reaches 1.54$\times$ on W6, where its log shows each rendezvous try blocking the sender for 249--920\us{} against 8\us{} for eager.
+
+\section{Conclusion and Future Work}
+The library is byte-exact, stale cache included (Q1); the faster protocol depends on whether the buffer is registered, not on size alone (Q2); and a switch that sees this stays within 1.15$\times$ of the best hindsight choice, where fixed thresholds reach 1.30$\times$ and Intel MPI 2.19$\times$ (Q3). Next: a learner that re-checks less after a large loss, many ranks and collectives, and automatic invalidation by intercepting \code{free}.
+
+\section*{Acknowledgment}
+An AI assistant (Claude) helped in writing the code using the author's prompts, along with the plotting scripts, and helped draft and edit this text. All experiments were run by the author, and every number comes from those runs.
+
+\begin{thebibliography}{5}
+\footnotesize
+\bibitem{liu} J.~Liu, J.~Wu, S.~P. Kini, P.~Wyckoff, and D.~K. Panda, ``High performance RDMA-based MPI implementation over InfiniBand,'' in \emph{Proc. ACM ICS}, 2003.
+\bibitem{sur} S.~Sur, H.-W. Jin, L.~Chai, and D.~K. Panda, ``RDMA read based rendezvous protocol for MPI over InfiniBand: Design alternatives and benefits,'' in \emph{Proc. ACM PPoPP}, 2006.
+\bibitem{tezuka} H.~Tezuka, F.~O'Carroll, A.~Hori, and Y.~Ishikawa, ``Pin-down cache: A virtual memory management technique for zero-copy communication,'' in \emph{Proc. IPPS}, 1998, pp.~308--314.
+\bibitem{hockney} R.~W. Hockney, ``The communication challenge for MPP: Intel Paragon and Meiko CS-2,'' \emph{Parallel Computing}, vol.~20, no.~3, pp.~389--398, 1994.
+\bibitem{auer} P.~Auer, N.~Cesa-Bianchi, and P.~Fischer, ``Finite-time analysis of the multiarmed bandit problem,'' \emph{Machine Learning}, vol.~47, pp.~235--256, 2002.
+\end{thebibliography}
+
+\end{document}
