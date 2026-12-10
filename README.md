@@ -126,7 +126,3 @@ These are trends on today's hardware, not the 2003/2006 numbers.
 3. **A real application.** Run a stencil or halo exchange, where buffers are reused and receivers are sometimes late.
 4. **Hooking into memory release.** Intercept `free`/`munmap` (as MVAPICH does) so users don't have to invalidate by hand.
 5. **GPU buffers** (GPUDirect RDMA), where registration is even more expensive.
-
-## How it was made
-
-The code was written by Claude (Anthropic) from Ajay's prompts. Ajay ran and checked every step on the IIIT-B cluster. The full prompt log, what each prompt produced, and what was checked by hand are in [`docs/PROMPTS.md`](docs/PROMPTS.md). Design details are in [`docs/DESIGN.md`](docs/DESIGN.md), and experiment details in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
